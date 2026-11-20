@@ -1,0 +1,66 @@
+<mujoco model="ACPS assembly">
+  <compiler angle="radian"/>
+  <option integrator="implicitfast"/>
+
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="meshes/base_link.STL"/>
+    <mesh name="actA" content_type="model/stl" file="meshes/actA.STL"/>
+    <mesh name="unactA1" content_type="model/stl" file="meshes/unactA1.STL"/>
+    <mesh name="unactA2" content_type="model/stl" file="meshes/unactA2.STL"/>
+    <mesh name="actB" content_type="model/stl" file="meshes/actB.STL"/>
+    <mesh name="unactB1" content_type="model/stl" file="meshes/unactB1.STL"/>
+    <mesh name="unactB2" content_type="model/stl" file="meshes/unactB2.STL"/>
+
+    <texture name="grid" type="2d" builtin="checker" rgb1=".1 .2 .3"
+     rgb2=".2 .3 .4" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance=".2"/>
+  </asset>
+
+  <worldbody>
+    <geom size=".2 .2 .01" type="plane" material="grid" pos="0 0 -0.05"/>
+
+    <body name="assembly_root" pos="0 0 0" euler="-1.5708 0 0">
+      <geom type="mesh" rgba="0.85098 0.827451 0.788235 1" mesh="base_link"/>
+      
+      <body name="actA" pos="-0.04 -0.0695 0" quat="0.707107 0.707107 0 0">
+        <inertial pos="-0.0319909 1.06558e-09 -0.00449823" quat="0 0.711493 0 0.702693" mass="0.0235152" diaginertia="3.65754e-05 3.42254e-05 2.67075e-06"/>
+        <joint name="joint_actA" axis="0 0 -1" armature="0.001" damping="0.005"/>
+        <geom type="mesh" rgba="0.34902 0.34902 0.34902 1" mesh="actA"/>
+        
+        <body name="unactA1" pos="-0.1 0 -0.000666796">
+          <inertial pos="0.0646154 -0.0558156 0.00142145" quat="0.247336 0.660725 -0.245858 0.664696" mass="0.0177735" diaginertia="7.19575e-05 7.12496e-05 9.70153e-07"/>
+          <joint name="joint_unactA1" axis="0 0 -1" damping="0.001"/>
+          <geom type="mesh" rgba="0.768627 0.207843 0.152941 1" mesh="unactA1"/>
+          <geom pos="0.14 -0.120934 -0.0106332" quat="1 0 0 0" type="mesh" rgba="0.768627 0.207843 0.152941 1" mesh="unactA2"/>
+
+          <site name="endEff_unactA" pos="0.14 -0.120934 -0.0106332" size="0.005" type="sphere" rgba="1 0 0 1"/>
+        </body>
+      </body>
+
+      <body name="actB" pos="0.04 -0.0695 0" quat="0.707107 0.707107 0 0">
+        <inertial pos="0.0351905 -1.01486e-09 -0.00474346" quat="0 0.702706 0 0.71148" mass="0.0246905" diaginertia="3.68132e-05 3.43294e-05 2.80675e-06"/>
+        <joint name="joint_actB" axis="0 0 -1" armature="0.001" damping="0.005"/>
+        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="actB"/>
+        
+        <body name="unactB1" pos="0.1 0 -0.0106332">
+          <inertial pos="-0.063214 -0.0546051 -0.00391241" quat="-0.247608 0.659989 0.245585 0.665427" mass="0.0412895" diaginertia="0.000144056 0.000141524 3.12632e-06"/>
+          <joint name="joint_unactB1" axis="0 0 -1" damping="0.001"/>
+          <geom type="mesh" rgba="0.898039 0.792157 0.619608 1" mesh="unactB1"/>
+          <geom pos="-0.14 -0.120934 -0.000666796" quat="1 0 0 0" type="mesh" rgba="0.898039 0.792157 0.619608 1" mesh="unactB2"/>
+
+          <site name="endEff_unactB" pos="-0.14 -0.120934 -0.000666796" size="0.005" type="sphere" rgba="0 1 1 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Closed chain constraint -->
+  <equality>
+    <connect name="endEff" active="true" site1="endEff_unactA" site2="endEff_unactB" solref="0.005 1"/>
+  </equality>
+
+  <actuator>
+    <position name="actA" joint="joint_actA" kp="20" kv="0.5" ctrllimited="true" ctrlrange="-3.14 3.14"/>
+    <position name="actB" joint="joint_actB" kp="20" kv="0.5" ctrllimited="true" ctrlrange="-3.14 3.14"/>
+  </actuator>
+</mujoco>
