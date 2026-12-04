@@ -2,9 +2,9 @@
 
 This is the CAD I'm currently building and testing. The STEP file is the latest assembly; the photos show my printed build.
 
-![Fusion 360 assembly](<Images&Videos/Render.png>)
+![Fusion 360 assembly](</Images&Videos/Render.png>)
 
-![5R assembly animation](<Images&Videos/Cad.gif>)
+![5R assembly animation](</Images&Videos/Cad.gif>)
 
 | Top view | Front view |
 | --- | --- |
