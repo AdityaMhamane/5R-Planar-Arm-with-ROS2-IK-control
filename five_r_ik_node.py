@@ -9,6 +9,10 @@ Publishes:
   - /joint_states (sensor_msgs/msg/JointState): Current interpolated joint angles [qA, qB] (rad).
   - /stepper_commands (std_msgs/msg/Int32MultiArray): Target stepper motor step counts [stepA, stepB].
   - /sim_joint_commands (std_msgs/msg/Float64MultiArray): Commanded angles for simulation / MuJoCo bridge.
+
+References:
+  - Analytical 5-bar IK geometry: Bench Robotics (https://benchrobotics.com/arduino/five-bar-parallel-mechanism-planar-robot-arm/)
+  - Trapezoidal velocity profile: Lynch & Park, Modern Robotics (https://hades.mech.northwestern.edu/images/7/7f/MR.pdf)
 """
 
 import math
@@ -33,10 +37,13 @@ class FiveRIkNode(Node):
         self.declare_parameter('microstepping', 16)     # TB6600 driver microstepping (1, 2, 4, 8, 16, 32)
 
         # --- Trajectory Parameters ---
-        self.declare_parameter('t0', 1.0)     # Accel/decel duration (seconds)
-        self.declare_parameter('t1', 1.0)     # Cruise duration (seconds)
-        self.declare_parameter('timer_period', 0.02)  # 50 Hz control loop (0.02 s)
+        #self.declare_parameter('t0', 1.0)     # Accel/decel duration (seconds)
+        #self.declare_parameter('t1', 1.0)     # Cruise duration (seconds)
+        #self.declare_parameter('timer_period', 0.02)  # 50 Hz control loop (0.02 s)
 
+        self.declare_parameter('t0', 0.25)     # Accel/decel: 0.25 s
+        self.declare_parameter('t1', 0.30)     # Cruise: 0.30 s
+        self.declare_parameter('timer_period', 0.02)  # 50 Hz control loop    
         # Retrieve parameters
         self.l0 = self.get_parameter('l0').value
         self.l1 = self.get_parameter('l1').value

@@ -1,3 +1,11 @@
+"""
+Standalone MuJoCo Inverse Kinematics & Joint-Space Trajectory Demo for the 5R Planar Robot.
+
+References:
+  - Analytical 5-bar IK geometry: Bench Robotics (https://benchrobotics.com/arduino/five-bar-parallel-mechanism-planar-robot-arm/)
+  - Trapezoidal velocity profile: Lynch & Park, Modern Robotics (https://hades.mech.northwestern.edu/images/7/7f/MR.pdf)
+"""
+
 import mujoco
 import mujoco.viewer
 import math

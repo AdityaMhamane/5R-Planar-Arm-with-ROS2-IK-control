@@ -1,3 +1,9 @@
+<!--
+  Custom MJCF model for the 5R planar closed-chain manipulator using custom CAD meshes.
+  MuJoCo was chosen over GazeboSim due to lack of closed-chain support in gz-physics
+  (https://github.com/gazebosim/gz-physics/issues/25) and lack of parallel-mechanism
+  models in MuJoCo Menagerie (https://github.com/google-deepmind/mujoco_menagerie/issues/289).
+-->
 <mujoco model="ACPS assembly">
   <compiler angle="radian"/>
   <option integrator="implicitfast"/>
