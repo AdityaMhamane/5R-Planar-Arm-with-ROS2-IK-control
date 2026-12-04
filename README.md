@@ -24,6 +24,7 @@ Because both actuators are mounted on the fixed base rather than carried on movi
 - [IK Verification and Plotting Results](#ik-verification-and-plotting-results)
 - [Terminal Commands](#terminal-commands)
 - [Project Files](#project-files)
+- [Videos and Media](#videos-and-media)
 - [Sources](#sources)
 
 ## CAD and Mechanism Parameters
@@ -155,10 +156,27 @@ ros2 topic pub /target_position geometry_msgs/msg/Point "{x: 0.0, y: -0.25}" -1
 | [`Build/`](Build/README.md) | STEP CAD assembly, BOM, and fabrication photos |
 | [`Presentation&Report/`](Presentation&Report/) | Project report and presentation slides |
 
+## Videos and Media
+
+All project videos, CAD files, and report documents are hosted in the [ACPS 2026-2027 Project Media and CAD Folder](https://drive.google.com/drive/folders/1fNrxKtx6HB5Ilp7HNpM2XBXxYTxK3C6S?usp=drive_link).
+
+### Team Explanation Videos
+
+- Global Coordinate System Overview: [Global Coordinate System Explanation Video](https://drive.google.com/file/d/1CRVc5-T10Ol06r8BlOEkoMtVVAMeIMYj/view?usp=drive_link)
+- Electrical Connection Overview: [Overview for Connection and Data Flow Video](https://drive.google.com/file/d/1-5xxZl8AHt7gyoVPflbKuEGJ2MgLu0fC/view?usp=drive_link)
+- ROS 2 & Hardware Synchronization: [Complete Digital Twin Explanation Video](https://drive.google.com/file/d/1GGDWi4i7SmxUr2Kyu0vrGAVC_lGwQT0T/view?usp=drive_link)
+
+### Demo and Screen Recordings
+
+- Plotting Run A: [Plotting Demonstration Video](https://drive.google.com/file/d/1COE1qikzNw4PKKfqtkfK2NJ9TLZJTDS6/view?usp=drive_link)
+- Plotting Run 0: [Joint Space X-Axis Motion on Graph Paper Video](https://drive.google.com/file/d/1BbdD_ahHAtEWDzLFMqZJDZ68skc-mDTZ/view?usp=drive_link)
+- Hardware & ROS 2 Synchronization: [Working Digital Twin Video](https://drive.google.com/file/d/1ggRLAKWLokKv5Q_I3EEa3umXTuOLcytu/view?usp=sharing)
+- MuJoCo & RQT Simulation Recording: [Simulation and RQT Screencast](https://drive.google.com/file/d/1StfIaTNnV_unOnyvT3KD_rR4T4ucyeJ3/view?usp=drive_link)
+
 ## Sources
 
-- Analytical 5-bar IK reference: [Bench Robotics - Five-Bar Parallel Mechanism Planar Robot Arm](https://benchrobotics.com/arduino/five-bar-parallel-mechanism-planar-robot-arm/)
-- Trajectory planning reference: [Lynch & Park, *Modern Robotics: Mechanics, Planning, and Control*](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf)
+- Inverse Kinematics Reference: [Bench Robotics 5-Bar Parallel Mechanism Analysis](https://benchrobotics.com/arduino/five-bar-parallel-mechanism-planar-robot-arm/)
+- Trajectory Planning Reference: [Modern Robotics: Mechanics, Planning, and Control (Lynch & Park)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf)
 - GazeboSim closed-chain issue: [gazebosim/gz-physics#25](https://github.com/gazebosim/gz-physics/issues/25)
 - MuJoCo Menagerie parallel-mechanism issue: [google-deepmind/mujoco_menagerie#289](https://github.com/google-deepmind/mujoco_menagerie/issues/289)
 - Full report and presentation: [`Presentation&Report/5R_Planar_Manipulator_Report_Draft.docx`](Presentation&Report/5R_Planar_Manipulator_Report_Draft.docx), [`Presentation&Report/ACPS Presentation-1.pdf`](Presentation&Report/ACPS%20Presentation-1.pdf)
