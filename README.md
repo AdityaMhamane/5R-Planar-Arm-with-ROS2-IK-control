@@ -77,9 +77,11 @@ Two NEMA 17 stepper motors are driven open-loop via TB6600 drivers connected to 
 | Microstepping | Hardware DIP switches | `1/16` microstepping (`3200` steps/rev) |
 | Host Serial Link | USB UART (`/dev/ttyUSB0`) | `115200` baud, `A:<stepA>,B:<stepB>\n` |
 
-## IK Verification and Plotting Results
+## IK Verification and Plotting Results of Physical Hardware
 
 To verify the inverse kinematics and trajectory execution on physical hardware, a pencil was inserted through the 10 mm end-effector tube to mark commanded Cartesian targets on graph paper while running through the ROS 2 pipeline.
+
+**We got sub millimeter accuracy in simulation alone,because of analytical IK approach (which is considered to be computationally better and accurate than iterative IK approaches). Therefore only hardware application errors are included**
 
 <p align="center">
   <img src="Images&Videos/plotting.gif" alt="IK Verification with Pencil in End-Effector Tube via ROS 2" width="600">
