@@ -27,4 +27,4 @@ This is the CAD I'm currently building and testing. The STEP file is the latest 
 
 ## Notes from my build
 
-- The motor mounts in this design didn't hold against (couldn't provide enough counter torque) the motor torque, so use clamps or another way to secure the motors.
+- **IMPORTANT :** Zip tie or glue both the motor mounts for extra rigidity of base.
